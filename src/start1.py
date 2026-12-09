@@ -25,18 +25,17 @@ print(J(y,ym))
 def Grad(x_data, y_data, y_pred):   # could take T(general cost func as input, but we needed to find the partials)
     Jw=np.sum((y_data-y_pred)*x_data)
     Jb=np.sum((y_data-y_pred))
-    return np.array(Jb, Jw)
+    return Jb, Jw
 
 print(Grad(x,y,ym))
 learning_rate=0.01
 
-def Grad_desc(learning_rate, iterations, x_data, y_data, y_pred=None):  # putting all iterations here
-    if y_pred is None:
-        y_pred=w*x+b
+def Grad_desc(learning_rate, iterations, x_data, y_data):  # putting all iterations here
     global b, w    # could also take w and b for parameters for reusability
     for i in range(iterations):
-        Jb, Jw= Grad(x_data, y_data, y_pred)
+        Jb, Jw= Grad(x_data, y_data, w*x+b)
         b-=learning_rate * Jb
         w-=learning_rate * Jw
-        y_pred=w*x+b
-    
+    return np.array([b,w])    
+
+print(Grad_desc(learning_rate, 100, x, y))

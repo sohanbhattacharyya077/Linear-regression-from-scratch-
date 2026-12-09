@@ -38,9 +38,22 @@ def Grad_desc(learning_rate, iterations, x_data, y_data):  # putting all iterati
         w-=learning_rate * Jw
     return np.array([b,w])    
 
-print(Grad_desc(learning_rate, 100000, x, y))
-b,w=Grad_desc(learning_rate, 100000, x, y)
+print(Grad_desc(learning_rate, 100, x, y))
+b,w=Grad_desc(learning_rate, 100, x, y)
+print("w=", w, " and b=", b)
 print("Minimum MSE value:", J(y,w*x+b))
 
-plt.plot(x,w*x+b)  # plotting model's prediction
+plt.plot(x,w*x+b, color="orange")  # plotting model's prediction
+
+# Comparing with sklearn
+from sklearn.linear_model import LinearRegression
+X = x.reshape(-1, 1)
+model = LinearRegression()
+model.fit(X, y)
+ws=model.coef_[0]
+bs=model.intercept_
+print("---SKL data---")
+print("w=", model.coef_[0], " and b=", model.intercept_)
+
+plt.plot(x,ws*x+bs, color="green")
 plt.show()

@@ -9,8 +9,8 @@ noise=rng.normal(0,5,x.size)
 y=3*x+5+noise
 #print(y)
 
-"""plt.scatter(x,y)
-plt.show()"""
+plt.scatter(x,y)
+
 
 w=0; b=0 #initializing parameters
 ym=w*x+b
@@ -23,12 +23,12 @@ print(J(y,ym))
 
 # Computing partials
 def Grad(x_data, y_data, y_pred):   # could take T(general cost func as input, but we needed to find the partials)
-    Jw=np.sum((y_data-y_pred)*x_data)
-    Jb=np.sum((y_data-y_pred))
+    Jw=np.sum((y_pred-y_data)*x_data)
+    Jb=np.sum((y_pred-y_data))
     return Jb, Jw
 
 print(Grad(x,y,ym))
-learning_rate=0.01
+learning_rate=0.001
 
 def Grad_desc(learning_rate, iterations, x_data, y_data):  # putting all iterations here
     global b, w    # could also take w and b for parameters for reusability
@@ -38,4 +38,8 @@ def Grad_desc(learning_rate, iterations, x_data, y_data):  # putting all iterati
         w-=learning_rate * Jw
     return np.array([b,w])    
 
-print(Grad_desc(learning_rate, 100, x, y))
+print(Grad_desc(learning_rate, 100000, x, y))
+b,w=Grad_desc(learning_rate, 100000, x, y)
+
+plt.plot(x,w*x+b)
+plt.show()

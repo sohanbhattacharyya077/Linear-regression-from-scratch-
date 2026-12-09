@@ -17,9 +17,9 @@ ym=w*x+b
 
 # MSE as cost function
 def J(y_data, y_pred):  # didnt need to use parameters, but  just for  reusability
-    return np.sum((y_pred-y_data)**2)/2
+    return np.mean((y_pred-y_data)**2)/2
 
-print(J(y,ym))
+#print(J(y,ym))
 
 # Computing partials
 def Grad(x_data, y_data, y_pred):   # could take T(general cost func as input, but we needed to find the partials)
@@ -40,6 +40,7 @@ def Grad_desc(learning_rate, iterations, x_data, y_data):  # putting all iterati
 
 print(Grad_desc(learning_rate, 100000, x, y))
 b,w=Grad_desc(learning_rate, 100000, x, y)
+print("Minimum MSE value:", J(y,w*x+b))
 
-plt.plot(x,w*x+b)
+plt.plot(x,w*x+b)  # plotting model's prediction
 plt.show()

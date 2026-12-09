@@ -56,4 +56,5 @@ print("---SKL data---")
 print("w=", model.coef_[0], " and b=", model.intercept_)
 
 plt.plot(x,ws*x+bs, color="green")
+plt.grid()
 plt.show()

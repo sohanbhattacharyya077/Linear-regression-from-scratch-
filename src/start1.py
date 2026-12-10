@@ -9,8 +9,11 @@ noise=rng.normal(0,5,x.size)
 y=3*x+5+noise
 #print(y)
 
-plt.scatter(x,y)
-
+fig, axes=plt.subplots(1,2, figsize=(12,5))
+axes[0].scatter(x, y)
+axes[0].set_xlabel("X")
+axes[0].set_ylabel("Y")
+axes[0].grid(True)
 
 w=0; b=0 #initializing parameters
 ym=w*x+b
@@ -43,7 +46,8 @@ b,w=Grad_desc(learning_rate, 100, x, y)
 print("w=", w, " and b=", b)
 print("Minimum MSE value:", J(y,w*x+b))
 
-plt.plot(x,w*x+b, color="orange")  # plotting model's prediction
+axes[0].plot(x,w*x+b, color="orange")  # plotting model's prediction
+axes[0].set_title("Our Model's prediction")
 
 # Comparing with sklearn
 from sklearn.linear_model import LinearRegression
@@ -55,6 +59,11 @@ bs=model.intercept_
 print("---SKL data---")
 print("w=", model.coef_[0], " and b=", model.intercept_)
 
-plt.plot(x,ws*x+bs, color="green")
-plt.grid()
+axes[1].scatter(x, y)
+axes[1].plot(x,ws*x+bs, color="green")
+axes[1].set_title("sklearn's prediction")
+axes[1].set_xlabel("X")
+axes[1].set_ylabel("Y")
+axes[1].grid(True)
+
 plt.show()

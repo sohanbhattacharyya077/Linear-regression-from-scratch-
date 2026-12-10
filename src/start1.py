@@ -71,4 +71,6 @@ axes[1].set_xlabel("X")
 axes[1].set_ylabel("Y")
 axes[1].grid(True)
 
+plt.tight_layout()
+plt.savefig("results/Lin_reg1_output.png", bbox_inches="tight")
 plt.show()

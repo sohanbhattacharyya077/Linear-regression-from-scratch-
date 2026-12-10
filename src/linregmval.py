@@ -22,19 +22,37 @@ def J(X_data, y_data, w):    # not just make a variable J to make a general cost
 print(J(X,y,w))
 
 def GradJ(X_data, y_data, w):  #computiing gradient
-    Xt=np.transpose(X_data)
+    Xt=X.T
     D=Xt @ (X_data@w - y_data)
     return D/len(y_data)
 #g=GradJ(X,y,w)
 #print(g)
 
-alpha=0.01
-itn=100
+alpha=0.0001
+itn=500000
+J_tracker=[]
 def grad_desc(learning_rate, iterations, X_data, y_data, w):
     for i in range(iterations):
         w-= learning_rate * GradJ(X_data, y_data, w)
+        J_tracker.append(J(X_data, y_data, w))
     return w    
 
 w=grad_desc(alpha, itn, X, y, w)
 print(w)
+print(J(X,y,w))
 
+import matplotlib.pyplot as plt
+plt.plot(J_tracker)
+plt.title("Cost function vs no of iterations")
+
+#Comparing with data from normal equations
+A=np.linalg.inv(X.T @ X)
+w_ne=A @ X.T @ y
+print("w from normal equations: ", w_ne)
+print("Cost value for w_ne ", J(X,y,w_ne))
+
+plt.axhline(y=J(X,y,w_ne), color="red", label=" Result form Normal Equation")
+
+plt.legend()
+plt.grid()
+plt.show()

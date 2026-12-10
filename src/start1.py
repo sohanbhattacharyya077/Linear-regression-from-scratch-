@@ -18,6 +18,7 @@ axes[0].plot(x, 3*x+5, color="red", label="noiseless line (y=3x+5)")
 
 w=0; b=0 #initializing parameters
 ym=w*x+b
+m=len(x)
 
 # MSE as cost function
 def J(y_data, y_pred):  # didnt need to use parameters, but  just for  reusability
@@ -29,7 +30,7 @@ def J(y_data, y_pred):  # didnt need to use parameters, but  just for  reusabili
 def Grad(x_data, y_data, y_pred):   # could take T(general cost func as input, but we needed to find the partials)
     Jw=np.sum((y_pred-y_data)*x_data)
     Jb=np.sum((y_pred-y_data))
-    return Jb, Jw
+    return Jb/m, Jw/m
 
 print(Grad(x,y,ym))
 learning_rate=0.001
@@ -74,3 +75,4 @@ axes[1].grid(True)
 plt.tight_layout()
 #plt.savefig("results/Lin_reg1_output.png", bbox_inches="tight")
 plt.show()
+

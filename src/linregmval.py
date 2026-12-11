@@ -51,8 +51,11 @@ w_ne=A @ X.T @ y
 print("w from normal equations: ", w_ne)
 print("Cost value for w_ne ", J(X,y,w_ne))
 
+#plotting line for normal equation result
 plt.axhline(y=J(X,y,w_ne), color="red", label=" Result form Normal Equation")
-
 plt.legend()
 plt.grid()
+
+# saving plot in dataset folder
+plt.savefig("dataset/MSE_vs_#iterations.png", bbox_inches="tight")
 plt.show()

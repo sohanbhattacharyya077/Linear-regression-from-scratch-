@@ -56,6 +56,6 @@ plt.axhline(y=J(X,y,w_ne), color="red", label=" Result form Normal Equation")
 plt.legend()
 plt.grid()
 
-# saving plot in dataset folder
-plt.savefig("dataset/MSE_vs_#iterations.png", bbox_inches="tight")
+# saving plot in results folder
+plt.savefig("results/Fish_MSE_vs_#iterations.png", bbox_inches="tight")
 plt.show()

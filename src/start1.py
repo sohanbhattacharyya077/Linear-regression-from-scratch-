@@ -43,8 +43,8 @@ def Grad_desc(learning_rate, iterations, x_data, y_data):  # putting all iterati
         w-=learning_rate * Jw
     return np.array([b,w])    
 
-print(Grad_desc(learning_rate, 100, x, y))
-b,w=Grad_desc(learning_rate, 100, x, y)
+print(Grad_desc(learning_rate, 1000, x, y))
+b,w=Grad_desc(learning_rate, 1000, x, y)
 print("w=", w, " and b=", b)
 print("Minimum MSE value:", J(y,w*x+b))
 
